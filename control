@@ -1,0 +1,9 @@
+Package: com.axs.squidresettingssavefix
+Name: SquidExtender 保存修复
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Description: SquidExtender 3.7.4 settings-save patch. Requires the original 3.7.4 package.
+Maintainer: Axs
+Author: Axs
+Section: Tweaks
+Depends: cn.octoforce.squidextender (= 3.7.4), mobilesubstrate, rootless-compat (>= 0.9)

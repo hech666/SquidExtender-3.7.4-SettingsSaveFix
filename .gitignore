@@ -1,0 +1,7 @@
+# Theos build output
+.theos/
+packages/
+obj/
+*.dylib
+*.deb
+.DS_Store

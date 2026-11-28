@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "SquidRESettingsSaveFix",
+  "id": "squidresettingssavefix",
+  "display_name": "SquidExtender 保存修复",
+  "class_prefix": "AxsSquidRESettingsSaveFix",
+  "symbol_prefix": "axs_squidresettingssavefix",
+  "package": "com.axs.squidresettingssavefix",
+  "bundle": "com.apple.UIKit",
+  "sdk_version": "16.5",
+  "minimum_ios": "15.0",
+  "preferences": false,
+  "slider": false,
+  "github_actions": true
+}

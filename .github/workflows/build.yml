@@ -1,0 +1,46 @@
+name: Build rootless arm64e tweak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Theos and iOS SDKs
+        uses: Randomblock1/theos-action@184d67154adbc25eb9b11694b9a51fdb55dee51d
+
+      - name: Test recovered path decoder
+        run: |
+          clang -std=c11 -Wall -Wextra -Werror -DSQUIDRE_PATH_TESTING \
+            -ISources \
+            Sources/AxsSquidRESettingsSaveFixPathState.c \
+            Sources/AxsSquidRESettingsSaveFixPathDecoder.c \
+            Tests/AxsSquidRESettingsSaveFixPathBytesTest.c \
+            -o "$RUNNER_TEMP/path-bytes-test"
+          "$RUNNER_TEMP/path-bytes-test"
+
+      - name: Build rootless arm64e package
+        run: make clean package THEOS_PACKAGE_SCHEME=rootless
+
+      - name: Check package artifact exists
+        run: |
+          set -- packages/*.deb
+          test -f "$1"
+          ls -lh "$1"
+
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: SquidRESettingsSaveFix-rootless-arm64e
+          path: packages/*.deb
+          if-no-files-found: error
+          retention-days: 14

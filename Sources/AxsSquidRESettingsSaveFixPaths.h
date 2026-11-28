@@ -1,0 +1,4 @@
+#ifndef AXS_SQUIDRE_SETTINGS_SAVE_FIX_PATHS_H
+#define AXS_SQUIDRE_SETTINGS_SAVE_FIX_PATHS_H
+#include "AxsSquidRESettingsSaveFixPathBytes.h"
+#endif
