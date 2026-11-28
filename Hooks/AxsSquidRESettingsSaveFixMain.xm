@@ -1,9 +1,8 @@
 #import <UIKit/UIKit.h>
 #import "AxsSquidRESettingsSaveFixPrivate.h"
-#import "AxsSquidRESettingsSaveFixConfig.h"
 #import "AxsSquidRESettingsSaveFixPortable.h"
 
-/* Separate compatibility hook; this is not a complete 3.7.4 rebuild. */
+/* The Substrate filter plist constrains this ctor to the target bundle set. */
 %hook SKProcessText
 
 - (void)saveLastSettingsWithValue:(id)value key:(id)key {
@@ -14,9 +13,6 @@
 
 %ctor {
     @autoreleasepool {
-        if ([[NSBundle mainBundle].bundleIdentifier
-                isEqualToString:AxsSquidRESettingsSaveFixTargetBundleIdentifier]) {
-            %init;
-        }
+        %init;
     }
 }

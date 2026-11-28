@@ -9,6 +9,6 @@ GitHub Actions builds an arm64e rootless Debian package on macOS using Theos and
 ## Scope and limitations
 
 - This is a single-method compatibility add-on, not the complete SquidExtender plugin.
-- It does not include the original binary, activation code, or other reconstructed components.
-- Static/source compilation and CI success do not establish installation, hook ordering against the original tweak, PAC behavior on device, or a successful settings save. Test only on a suitable test device after reviewing the workflow artifact.
-- The replacement intentionally does not call `%orig`; ensure this add-on's hook is the active implementation for the target selector.
+- It does not recreate the original initializer, process/argv admission gate, settings UI, or other reconstructed components. The filter uses the original plist's `com.apple.UIKit` entry; because the complete runtime gate is not reconstructed, this add-on can hook more UIKit-hosted processes than the original intended path.
+- Static/source compilation and CI success do not establish installation, hook ordering against the original tweak, PAC behavior on device, or a successful settings save. Do not treat the CI artifact as device-validated.
+- The replacement intentionally does not call `%orig`; hook ordering with the original tweak and any other hook on this selector must be checked on a test device before use.

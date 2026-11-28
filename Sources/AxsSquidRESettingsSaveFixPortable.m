@@ -66,16 +66,18 @@ static void axs_squidresettingssavefix_work(void *opaque)
     id value = context->value;
     id key = context->key;
     NSString *path = nil;
-    @try {
-        path = axs_squidresettingssavefix_create_path_string();
-        if (path != nil) {
-            axs_squidresettingssavefix_save_body(value, key, path);
+    @autoreleasepool {
+        @try {
+            path = axs_squidresettingssavefix_create_path_string();
+            if (path != nil) {
+                axs_squidresettingssavefix_save_body(value, key, path);
+            }
+        } @finally {
+            [path release];
+            [key release];
+            [value release];
+            free(context);
         }
-    } @finally {
-        [path release];
-        [key release];
-        [value release];
-        free(context);
     }
 }
 

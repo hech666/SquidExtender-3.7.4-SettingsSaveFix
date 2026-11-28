@@ -2,6 +2,7 @@
 .theos/
 packages/
 obj/
+cloud-artifact/
 *.dylib
 *.deb
 .DS_Store
