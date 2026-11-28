@@ -4,5 +4,11 @@
 
 /* Invoke from the existing SKProcessText save method after replacing its body.
  * This module defines no Objective-C selector/category. */
+#ifdef __cplusplus
+extern "C" {
+#endif
 void axs_squidresettingssavefix_schedule(id value, id key);
+#ifdef __cplusplus
+}
+#endif
 #endif
